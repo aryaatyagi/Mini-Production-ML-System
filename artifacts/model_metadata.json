@@ -1,0 +1,221 @@
+{
+  "model_name": "LightGBM (class-weighted)",
+  "model_version": "20261125-111417",
+  "trained_at_utc": "2026-11-25T11:14:17+00:00",
+  "decision_threshold": 0.49183341036268236,
+  "train_rows": 4929,
+  "val_rows": 1057,
+  "test_rows": 1057,
+  "train_seconds_all_candidates": 39.4,
+  "feature_columns": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "SeniorCitizen",
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "known_categories": {
+    "gender": [
+      "Female",
+      "Male"
+    ],
+    "Partner": [
+      "No",
+      "Yes"
+    ],
+    "Dependents": [
+      "No",
+      "Yes"
+    ],
+    "PhoneService": [
+      "No",
+      "Yes"
+    ],
+    "MultipleLines": [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    "InternetService": [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    "OnlineSecurity": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "OnlineBackup": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "DeviceProtection": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "TechSupport": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingTV": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingMovies": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Contract": [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    "PaperlessBilling": [
+      "No",
+      "Yes"
+    ],
+    "PaymentMethod": [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ]
+  },
+  "numeric_training_ranges": {
+    "tenure": [
+      0.0,
+      72.0
+    ],
+    "MonthlyCharges": [
+      18.4,
+      118.75
+    ],
+    "TotalCharges": [
+      18.85,
+      8684.8
+    ]
+  },
+  "tuning": {
+    "LightGBM (unweighted)": {
+      "cv_pr_auc": 0.6717554393623226,
+      "scale_pos_weight": 1.0,
+      "best_params": {
+        "subsample": 0.85,
+        "reg_lambda": 5.0,
+        "num_leaves": 7,
+        "n_estimators": 100,
+        "min_child_samples": 10,
+        "max_depth": -1,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.8
+      }
+    },
+    "LightGBM (class-weighted)": {
+      "cv_pr_auc": 0.6695049466116645,
+      "scale_pos_weight": 2.768348623853211,
+      "best_params": {
+        "subsample": 1.0,
+        "reg_lambda": 1.0,
+        "num_leaves": 31,
+        "n_estimators": 600,
+        "min_child_samples": 80,
+        "max_depth": 3,
+        "learning_rate": 0.02,
+        "colsample_bytree": 0.6
+      }
+    }
+  },
+  "model_selection": {
+    "primary": "LightGBM (class-weighted)",
+    "best_on_val": "LogReg (balanced)",
+    "val_pr_auc_diff_ci95": [
+      -0.02635716940102648,
+      0.02648116308237092
+    ],
+    "final": "LightGBM (class-weighted)"
+  },
+  "logreg_C": 10.0,
+  "leakage_check": {
+    "imputer_median_TotalCharges": 1402.675,
+    "train_median_TotalCharges": 1402.675,
+    "full_data_median_TotalCharges": 1397.475,
+    "fitted_on_train_only": true
+  },
+  "top_features": [
+    {
+      "feature": "Contract_Month-to-month",
+      "importance": 29165.427038908005
+    },
+    {
+      "feature": "Contract_Two year",
+      "importance": 8788.050686597824
+    },
+    {
+      "feature": "tenure",
+      "importance": 8348.03799033165
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "importance": 6427.501341104507
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "importance": 5168.088002920151
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 4901.945832207799
+    },
+    {
+      "feature": "TechSupport_No",
+      "importance": 4756.733929872513
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 4542.641604118049
+    },
+    {
+      "feature": "charge_gap",
+      "importance": 3523.871643995866
+    },
+    {
+      "feature": "avg_monthly_spend",
+      "importance": 3444.741183018312
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "importance": 3028.14004445076
+    },
+    {
+      "feature": "Contract_One year",
+      "importance": 2923.2331807613373
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

@@ -1,0 +1,136 @@
+[
+  {
+    "scenario": "Valid, typical high-risk customer",
+    "status": 200,
+    "outcome": "scored p=1.000 via heuristic_fallback; 0 warning(s)",
+    "detail": []
+  },
+  {
+    "scenario": "Missing numeric (TotalCharges=null)",
+    "status": 200,
+    "outcome": "scored p=1.000 via heuristic_fallback; 1 warning(s)",
+    "detail": [
+      "TotalCharges: missing -> imputed"
+    ]
+  },
+  {
+    "scenario": "Only the 3 required fields provided",
+    "status": 200,
+    "outcome": "scored p=0.000 via heuristic_fallback; 17 warning(s)",
+    "detail": [
+      "LOW_CONFIDENCE: 84% of features imputed",
+      "TotalCharges: missing -> imputed",
+      "SeniorCitizen: missing -> imputed"
+    ]
+  },
+  {
+    "scenario": "Required field missing (no Contract)",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": [
+      "Contract: Field required"
+    ]
+  },
+  {
+    "scenario": "Unseen category (PaymentMethod='UPI')",
+    "status": 200,
+    "outcome": "scored p=0.850 via heuristic_fallback; 1 warning(s)",
+    "detail": [
+      "PaymentMethod: unseen category 'UPI' -> ignored by encoder"
+    ]
+  },
+  {
+    "scenario": "Unseen category (Contract='Weekly')",
+    "status": 200,
+    "outcome": "scored p=0.600 via heuristic_fallback; 1 warning(s)",
+    "detail": [
+      "Contract: unseen category 'Weekly' -> ignored by encoder"
+    ]
+  },
+  {
+    "scenario": "Extreme outlier (MonthlyCharges=5000)",
+    "status": 200,
+    "outcome": "scored p=1.000 via heuristic_fallback; 1 warning(s)",
+    "detail": [
+      "MonthlyCharges: 5000.0 outside training range [18.4, 118.75] -> extrapolation"
+    ]
+  },
+  {
+    "scenario": "Extreme outlier (tenure=600 months)",
+    "status": 200,
+    "outcome": "scored p=0.750 via heuristic_fallback; 1 warning(s)",
+    "detail": [
+      "tenure: 600.0 outside training range [0.0, 72.0] -> extrapolation"
+    ]
+  },
+  {
+    "scenario": "Zero tenure, new customer",
+    "status": 200,
+    "outcome": "scored p=1.000 via heuristic_fallback; 1 warning(s)",
+    "detail": [
+      "TotalCharges: missing -> imputed"
+    ]
+  },
+  {
+    "scenario": "Negative tenure (impossible)",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": [
+      "tenure: Input should be greater than or equal to 0"
+    ]
+  },
+  {
+    "scenario": "Wrong type (MonthlyCharges='abc')",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": [
+      "MonthlyCharges: Input should be a valid number, unable to parse string as a number"
+    ]
+  },
+  {
+    "scenario": "Numeric string ('85.5')",
+    "status": 200,
+    "outcome": "scored p=1.000 via heuristic_fallback; 0 warning(s)",
+    "detail": []
+  },
+  {
+    "scenario": "SeniorCitizen=2 (invalid flag)",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": [
+      "SeniorCitizen: Input should be 0 or 1"
+    ]
+  },
+  {
+    "scenario": "Unknown extra field",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": [
+      "favourite_colour: Extra inputs are not permitted"
+    ]
+  },
+  {
+    "scenario": "Empty JSON object",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": [
+      "tenure: Field required",
+      "MonthlyCharges: Field required",
+      "Contract: Field required"
+    ]
+  },
+  {
+    "scenario": "Malformed JSON body",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": [
+      "[{'field': '1', 'error': 'JSON decode error'}]"
+    ]
+  },
+  {
+    "scenario": "Empty batch",
+    "status": 422,
+    "outcome": "rejected",
+    "detail": []
+  }
+]

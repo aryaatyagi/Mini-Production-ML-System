@@ -1,0 +1,18 @@
+# Python >= 3.12 required (numpy/scipy pins below need it)
+# --- training & inference ---
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+# --- serving ---
+fastapi==0.165.0
+starlette==1.7.0
+uvicorn==0.54.0
+pydantic==2.13.5
+pydantic_core==2.46.5
+# --- benchmarking, plots, tests ---
+httpx==0.28.1
+matplotlib==3.11.2
+pytest==9.1.1

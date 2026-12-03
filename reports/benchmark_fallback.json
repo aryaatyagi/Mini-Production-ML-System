@@ -1,0 +1,53 @@
+{
+  "label": "fallback",
+  "health": {
+    "status": "degraded",
+    "model_loaded": true,
+    "model_name": "LightGBM (class-weighted)",
+    "model_version": "20261125-111417",
+    "fallback_forced": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "server": "uvicorn, 1 worker"
+  },
+  "sequential_client_ms": {
+    "n": 1000,
+    "mean": 7.443,
+    "p50": 7.119,
+    "p95": 9.848,
+    "p99": 11.192,
+    "max": 19.446
+  },
+  "sequential_server_ms": {
+    "n": 1000,
+    "mean": 6.526,
+    "p50": 6.21,
+    "p95": 8.73,
+    "p99": 10.01,
+    "max": 17.36
+  },
+  "concurrent": {
+    "workers": 8,
+    "client_ms": {
+      "n": 1000,
+      "mean": 58.599,
+      "p50": 56.649,
+      "p95": 78.6,
+      "p99": 115.423,
+      "max": 129.395
+    },
+    "throughput_req_per_sec": 135.5,
+    "errors": 0
+  },
+  "batch_endpoint_100_records_ms": {
+    "n": 50,
+    "mean": 10.013,
+    "p50": 9.973,
+    "p95": 10.612,
+    "p99": 10.779,
+    "max": 10.836
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "data_quality_issues": [],
+  "drift_alert_features": [],
+  "drift_warn_features": [],
+  "prediction_psi": 0.0092,
+  "actions": [
+    "NO_ACTION"
+  ]
+}

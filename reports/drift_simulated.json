@@ -1,0 +1,17 @@
+{
+  "data_quality_issues": [
+    "TotalCharges: missing rate 7.5% (ref 0.2%)",
+    "PaymentMethod: 10.9% unseen categories"
+  ],
+  "drift_alert_features": [
+    "MonthlyCharges"
+  ],
+  "drift_warn_features": [
+    "Contract"
+  ],
+  "prediction_psi": 0.1492,
+  "actions": [
+    "DATA_QUALITY_INCIDENT: page data on-call, fix/quarantine upstream feed; do NOT retrain on this data",
+    "INVESTIGATE_DRIFT: confirm business cause (pricing, promo), watch 3-5 windows, check recall when labels arrive"
+  ]
+}

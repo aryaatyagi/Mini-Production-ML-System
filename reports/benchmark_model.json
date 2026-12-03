@@ -1,0 +1,89 @@
+{
+  "label": "model",
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "model_name": "LightGBM (class-weighted)",
+    "model_version": "20261125-111417",
+    "fallback_forced": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "server": "uvicorn, 1 worker"
+  },
+  "sequential_client_ms": {
+    "n": 1000,
+    "mean": 14.237,
+    "p50": 14.005,
+    "p95": 16.767,
+    "p99": 20.918,
+    "max": 21.832
+  },
+  "sequential_server_ms": {
+    "n": 1000,
+    "mean": 13.279,
+    "p50": 13.075,
+    "p95": 15.771,
+    "p99": 19.542,
+    "max": 20.66
+  },
+  "concurrent": {
+    "workers": 8,
+    "client_ms": {
+      "n": 1000,
+      "mean": 121.647,
+      "p50": 118.516,
+      "p95": 166.075,
+      "p99": 219.677,
+      "max": 267.157
+    },
+    "throughput_req_per_sec": 65.4,
+    "errors": 0
+  },
+  "batch_endpoint_100_records_ms": {
+    "n": 50,
+    "mean": 18.003,
+    "p50": 17.683,
+    "p95": 19.528,
+    "p99": 22.088,
+    "max": 24.178
+  },
+  "offline_vectorised": {
+    "by_batch_size": {
+      "1": {
+        "ms_per_call": 7.508,
+        "records_per_sec": 133.2
+      },
+      "10": {
+        "ms_per_call": 7.744,
+        "records_per_sec": 1291.3
+      },
+      "100": {
+        "ms_per_call": 9.204,
+        "records_per_sec": 10865.2
+      },
+      "1000": {
+        "ms_per_call": 24.93,
+        "records_per_sec": 40112.4
+      },
+      "10000": {
+        "ms_per_call": 167.436,
+        "records_per_sec": 59724.4
+      },
+      "100000": {
+        "ms_per_call": 1592.617,
+        "records_per_sec": 62789.8
+      }
+    },
+    "single_row_model_predict_ms": {
+      "n": 280,
+      "mean": 7.174,
+      "p50": 7.06,
+      "p95": 7.599,
+      "p99": 9.17,
+      "max": 14.897
+    }
+  }
+}
