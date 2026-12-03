@@ -17,7 +17,7 @@ batch CLI → latency/throughput profiling → drift monitoring with graceful fa
 Requires **Python 3.12+**. On macOS LightGBM also needs OpenMP: `brew install libomp`.
 
 ```bash
-git clone <this-repo-url> && cd mini-production-ml-system
+git clone https://github.com/aryaatyagi/Mini-Production-ML-System.git && cd Mini-Production-ML-System
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
