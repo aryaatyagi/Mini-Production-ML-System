@@ -1,6 +1,6 @@
 # Mini Production ML System — Telco Customer Churn
 
-End-to-end churn prediction system built for the MLME course assignment:
+End-to-end churn prediction system built for the Machine Learning Model Engineering course assignment:
 leak-free preprocessing → class-weighted LightGBM → FastAPI online service +
 batch CLI → latency/throughput profiling → drift monitoring with graceful fallback.
 
